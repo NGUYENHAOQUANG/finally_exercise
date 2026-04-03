@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "Message API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Gửi tin nhắn (Text)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "69aa7e21b42e0e976c029aa3",
+            "type": "text",
+            "description": "User gửi: hung"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "to",
+              "value": "69aa82bd4f8c50c85b1cb789",
+              "type": "text",
+              "description": "User nhận: testuser1"
+            },
+            {
+              "key": "text",
+              "value": "Xin chao, khoe khong? Tôi nộp bài tập báo cáo nha.",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/messages",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "messages"]
+        }
+      }
+    },
+    {
+      "name": "Gửi tin nhắn (File)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "69aa7e21b42e0e976c029aa3",
+            "type": "text",
+            "description": "User gửi: hung"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "to",
+              "value": "69aa82bd4f8c50c85b1cb789",
+              "type": "text",
+              "description": "User nhận: testuser1"
+            },
+            {
+              "key": "file",
+              "type": "file"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/messages",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "messages"]
+        }
+      }
+    },
+    {
+      "name": "Lấy chi tiết tin nhắn giữa 2 user",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "69aa7e21b42e0e976c029aa3",
+            "type": "text",
+            "description": "User gửi: hung"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/messages/69aa82bd4f8c50c85b1cb789",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "messages", "69aa82bd4f8c50c85b1cb789"]
+        }
+      }
+    },
+    {
+      "name": "Lấy tin nhắn mới nhất",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "user-id",
+            "value": "69aa7e21b42e0e976c029aa3",
+            "type": "text",
+            "description": "Lấy của user: hung"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/messages",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "messages"]
+        }
+      }
+    }
+  ]
+}

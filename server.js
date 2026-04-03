@@ -17,9 +17,11 @@ app.use(express.static("public"));
 // Routes
 const roleRoutes = require("./routes/roleRoutes");
 const userRoutes = require("./routes/userRoutes");
+const messageRoutes = require("./routes/messageRoutes");
 
 app.use("/api/roles", roleRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/messages", messageRoutes);
 
 // Connect to MongoDB
 const mongoURI = process.env.MONGODB_URI;
